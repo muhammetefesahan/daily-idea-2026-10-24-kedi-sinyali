@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +10,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+/* Kedi Sinyali: stiller */
+:root{
+  --ink:#0d0709; --ink2:#1a0d10; --ink3:#24131a; --border:#3a1a1e;
+  --cream:#fff1d2; --dim:#a8958c; --red:#c8322b; --red2:#9e2420;
+  --gold:#ffcf3a; --green:#5fcf7a; --orange:#ff8a3d; --teal:#5fd7ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--cream)}
+body{font:15px/1.5 Rubik,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+
+.top h1{margin:0 0 6px;font-size:30px;letter-spacing:-.5px}
+.top h1 span{color:var(--gold)}
+.lead{margin:0 0 18px;color:var(--dim);max-width:740px}
+
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.card{min-width:0;background:var(--ink2);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card.wide{grid-column:1/-1}
+.card h2{margin:0 0 10px;font-size:18px}
+.card h2.mt{margin-top:20px}
+.card h3{margin:16px 0 6px;font-size:14px;color:var(--dim);font-weight:500}
+.cardHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cardHead h2{margin:0}
+.hint{margin:8px 0;font-size:13px;color:var(--dim)}
+.note{font-size:14px;color:var(--dim)} .note b{color:var(--gold)}
+
+button,.fileBtn{background:var(--ink3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover,.fileBtn:hover{border-color:var(--gold)}
+button.main{width:100%;margin-top:10px;background:var(--red);border-color:var(--red2);font-weight:500;padding:10px}
+button.main.on{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+button.ok{border-color:var(--green)} button.no{border-color:var(--orange)}
+.fileBtn{display:inline-block} .fileBtn input{display:none}
+input[type=text],select{background:var(--ink);border:1px solid var(--border);border-radius:7px;padding:6px 8px;min-width:0;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+
+.group{padding:10px 0;border-top:1px solid var(--ink3)}
+.group:first-child{border-top:0}
+.group h4{margin:0 0 6px;font-size:13px;color:var(--dim);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:99px;padding:6px 12px;font-size:14px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
+.chip.on.bad{background:var(--orange);border-color:var(--orange)}
+.chip.on.good{background:var(--green);border-color:var(--green)}
+
+.result{border-radius:12px;padding:14px;background:var(--ink);border:2px solid var(--border);transition:border-color .2s}
+.result.rahat{border-color:var(--green)} .result.dikkat{border-color:var(--gold)}
+.result.dur{border-color:var(--orange)} .result.uzaklas{border-color:var(--red)}
+.lvlName{font-size:28px;font-weight:700}
+.result.rahat .lvlName{color:var(--green)} .result.dikkat .lvlName{color:var(--gold)}
+.result.dur .lvlName{color:var(--orange)} .result.uzaklas .lvlName{color:#ff6b62}
+.result p{margin:6px 0}
+.meter{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--gold),var(--orange),var(--red));position:relative;margin:10px 0}
+.meter i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--cream);transform:translateX(-50%);transition:left .25s}
+.warn{margin:6px 0 0;padding-left:18px;font-size:14px}
+.warn li span{color:var(--dim)}
+
+.catRow{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.timer{margin-top:12px;text-align:center}
+.timer b{font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.timer b.over{color:var(--orange)}
+.tbar{height:10px;border-radius:99px;background:var(--ink3);overflow:hidden;margin-top:8px}
+.tbar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s,background .2s}
+.tbar i.near{background:var(--gold)} .tbar i.over{background:var(--orange)}
+.ask{margin-top:10px;padding:10px;border:1px dashed var(--border);border-radius:10px;text-align:center}
+.ask p{margin:0 0 8px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--ink3)}
+.log li .ok{color:var(--green)} .log li .no{color:var(--orange)}
+.log li.empty{color:var(--dim);border:0}
+.backup{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:500;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .top h1{font-size:24px}
+  .catRow{grid-template-columns:1fr auto}
+  .catRow select{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -73,6 +157,297 @@
   </main>
   <div class="toast" id="toast" role="status"></div>
 </div>
-<script type="module" src="app.mjs"></script>
+<script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Kedi Sinyali: ekrana dokunmayan hesaplar (test.mjs bunları sınar)
+// Puanlar benim seçtiğim basit değerler; veteriner görüşü değil.
+
+const GROUPS = [
+  { id: 'kulak', ad: 'Kulaklar', secenek: [
+    { id: 'dik', ad: 'Dik, öne bakıyor', puan: 0 },
+    { id: 'yan', ad: 'Yanlara açılmış (uçak kulak)', puan: 2 },
+    { id: 'geri', ad: 'Başa yapışık, geriye yatık', puan: 3 }
+  ] },
+  { id: 'kuyruk', ad: 'Kuyruk', secenek: [
+    { id: 'dik', ad: 'Dik, ucu kıvrık', puan: -1 },
+    { id: 'sakin', ad: 'Sakin, aşağıda', puan: 0 },
+    { id: 'cirpma', ad: 'Hızlı çırpıyor, yere vuruyor', puan: 3 },
+    { id: 'kabarik', ad: 'Kabarmış', puan: 4 }
+  ] },
+  { id: 'goz', ad: 'Gözler', secenek: [
+    { id: 'kirpma', ad: 'Yavaşça kırpıyor', puan: -2 },
+    { id: 'normal', ad: 'Normal', puan: 0 },
+    { id: 'buyuk', ad: 'Göz bebekleri büyümüş', puan: 2 },
+    { id: 'sabit', ad: 'Elime sabit bakıyor', puan: 2 }
+  ] },
+  { id: 'govde', ad: 'Gövde', secenek: [
+    { id: 'gevsek', ad: 'Gevşek uzanmış', puan: -1 },
+    { id: 'donmus', ad: 'Birden kaskatı durdu', puan: 2 },
+    { id: 'kambur', ad: 'Sırtı kambur, yan duruyor', puan: 4 }
+  ] },
+  { id: 'deri', ad: 'Sırt ve baş', secenek: [
+    { id: 'normal', ad: 'Normal', puan: 0 },
+    { id: 'segirme', ad: 'Sırt derisi seğiriyor', puan: 2 },
+    { id: 'donus', ad: 'Başını hızla elime çeviriyor', puan: 3 }
+  ] },
+  { id: 'ses', ad: 'Ses', secenek: [
+    { id: 'mirlama', ad: 'Mırlıyor', puan: -1 },
+    { id: 'sessiz', ad: 'Sessiz', puan: 0 },
+    { id: 'hirlama', ad: 'Hırlıyor ya da tıslıyor', puan: 5 }
+  ] }
+];
+
+const LEVELS = {
+  rahat: { ad: 'Rahat', tavsiye: 'Kedim rahat görünüyor. Yine de kısa ve hafif seviyorum; baş ve yanaklar en güvenli yer.' },
+  dikkat: { ad: 'Dikkat', tavsiye: 'İlk işaretler var. Elimi yavaşça çekiyorum ve sevmeye ara veriyorum.' },
+  dur: { ad: 'Dur, dokunma', tavsiye: 'Kedim gerildi. Hemen dokunmayı bırakıyorum, hızlı hareket etmiyorum.' },
+  uzaklas: { ad: 'Uzaklaş', tavsiye: 'Kedim kendini savunmaya hazır. Sakince uzaklaşıyor, ona alan bırakıyorum. Bakmıyor, bağırmıyorum.' }
+};
+
+const ORDER = ['rahat', 'dikkat', 'dur', 'uzaklas'];
+
+function findOption(groupId, optionId) {
+  const g = GROUPS.find(x => x.id === groupId);
+  return g ? g.secenek.find(o => o.id === optionId) || null : null;
+}
+
+// secim: { kulak: 'geri', kuyruk: 'cirpma', ... } (boş bırakılan grup sayılmaz)
+function assess(secim = {}) {
+  const used = [];
+  let toplam = 0;
+  for (const g of GROUPS) {
+    const o = findOption(g.id, secim[g.id]);
+    if (!o) continue;
+    toplam += o.puan;
+    used.push({ grup: g.ad, ad: o.ad, puan: o.puan });
+  }
+  let seviye = toplam <= 0 ? 'rahat' : toplam <= 3 ? 'dikkat' : toplam <= 6 ? 'dur' : 'uzaklas';
+  // Tek başına çok güçlü bir işaret varsa seviye en az "uzaklaş" olur
+  const strongest = Math.max(-9, ...used.map(u => u.puan));
+  if (strongest >= 4 && ORDER.indexOf(seviye) < ORDER.indexOf('uzaklas')) seviye = 'uzaklas';
+  const uyarilar = used.filter(u => u.puan > 0).sort((a, b) => b.puan - a.puan);
+  const notlar = [];
+  if (secim.ses === 'mirlama' && uyarilar.length) notlar.push('Mırlama her zaman mutluluk değildir; diğer işaretlerle birlikte bakıyorum.');
+  if (!used.length) notlar.push('Henüz hiçbir işaret seçmedim.');
+  return { toplam, seviye, ad: LEVELS[seviye].ad, tavsiye: LEVELS[seviye].tavsiye, uyarilar, notlar, secilen: used.length };
+}
+
+/* ---------- sevme sayacı ---------- */
+
+function median(list) {
+  const a = [...list].sort((x, y) => x - y);
+  if (!a.length) return null;
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+// Bir kedinin kayıtlarından güvenli sevme süresini önerir
+function safeTime(kayitlar, kedi) {
+  const list = kayitlar.filter(k => k.kedi === kedi && k.saniye > 0);
+  const gerildi = list.filter(k => k.sonuc === 'gerildi').map(k => k.saniye);
+  const rahat = list.filter(k => k.sonuc === 'rahat').map(k => k.saniye);
+  if (gerildi.length >= 2) {
+    const m = median(gerildi);
+    const oneri = Math.max(5, Math.floor((m * 0.75) / 5) * 5);
+    return { oneri, neden: `${gerildi.length} denemede genelde ${Math.round(m)} sn sonra gerildi. Ben ${oneri} sn'de bırakıyorum.`, guven: gerildi.length >= 4 ? 'iyi' : 'az' };
+  }
+  if (gerildi.length === 1) {
+    const oneri = Math.max(5, Math.floor((gerildi[0] * 0.75) / 5) * 5);
+    return { oneri, neden: `Sadece 1 kez gerildi (${gerildi[0]} sn). Daha çok kayıt gerekiyor; şimdilik ${oneri} sn.`, guven: 'az' };
+  }
+  if (rahat.length) {
+    const en = Math.max(...rahat);
+    return { oneri: null, neden: `Hiç gerilmedi. En uzun ${en} sn rahat kaldı.`, guven: 'az' };
+  }
+  return { oneri: null, neden: 'Bu kedi için henüz kayıt yok.', guven: 'yok' };
+}
+
+function formatSure(sn) {
+  const s = Math.max(0, Math.round(sn));
+  return s >= 60 ? `${Math.floor(s / 60)} dk ${s % 60} sn` : `${s} sn`;
+}
+
+function cleanState(d) {
+  const kediler = Array.isArray(d?.kediler) ? [...new Set(d.kediler.map(k => String(k).trim()).filter(Boolean))].slice(0, 12) : [];
+  const kayitlar = Array.isArray(d?.kayitlar) ? d.kayitlar
+    .filter(k => kediler.includes(k.kedi) && Number(k.saniye) > 0 && ['rahat', 'gerildi'].includes(k.sonuc))
+    .map(k => ({ kedi: k.kedi, saniye: Math.round(Number(k.saniye)), sonuc: k.sonuc, tarih: String(k.tarih || '') })) : [];
+  return { kediler: kediler.length ? kediler : ['Pamuk'], kayitlar };
+}
+
+function exportBackup(state) { return JSON.stringify({ surum: 1, ...cleanState(state) }, null, 2); }
+function importBackup(text) {
+  let d;
+  try { d = JSON.parse(text); } catch { throw new Error('Bu dosya JSON değil.'); }
+  if (!d || !Array.isArray(d.kediler)) throw new Error('Yedekte kedi listesi yok.');
+  return cleanState(d);
+}
+
+// Örnek kayıtlar uydurmadır
+const SAMPLE = {
+  kediler: ['Pamuk', 'Duman'],
+  kayitlar: [
+    { kedi: 'Pamuk', saniye: 40, sonuc: 'gerildi', tarih: '2026-10-20' },
+    { kedi: 'Pamuk', saniye: 30, sonuc: 'rahat', tarih: '2026-10-21' },
+    { kedi: 'Pamuk', saniye: 50, sonuc: 'gerildi', tarih: '2026-10-22' },
+    { kedi: 'Pamuk', saniye: 45, sonuc: 'gerildi', tarih: '2026-10-23' },
+    { kedi: 'Duman', saniye: 90, sonuc: 'rahat', tarih: '2026-10-22' }
+  ]
+};
+
+return { GROUPS, LEVELS, SAMPLE, assess, cleanState, exportBackup, findOption, formatSure, importBackup, median, safeTime };
+})();
+// ---- app.mjs ----
+// Kedi Sinyali: ekran ve düğmeler
+const { GROUPS, assess, safeTime, formatSure, cleanState, exportBackup, importBackup, SAMPLE } = __core;
+
+const $ = id => document.getElementById(id);
+const STORE = 'kedi-sinyali-v1';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let secim = {};
+let data = { kediler: ['Pamuk'], kayitlar: [] };
+let cat = 'Pamuk';
+let timer = { on: false, start: 0, sn: 0, id: 0, uyarildi: false };
+
+function save() { try { localStorage.setItem(STORE, JSON.stringify({ ...data, cat })); } catch { /* gizli sekme */ } }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE));
+    if (!d) return false;
+    data = cleanState(d); cat = data.kediler.includes(d.cat) ? d.cat : data.kediler[0];
+    return true;
+  } catch { return false; }
+}
+
+/* ---------- işaretler ---------- */
+function renderGroups() {
+  $('groups').innerHTML = GROUPS.map(g => `<div class="group"><h4>${g.ad}</h4><div class="chips">${g.secenek.map(o => {
+    const on = secim[g.id] === o.id;
+    const tone = o.puan > 0 ? 'bad' : o.puan < 0 ? 'good' : '';
+    return `<button type="button" class="chip ${on ? 'on ' + tone : ''}" data-g="${g.id}" data-o="${o.id}" aria-pressed="${on}">${o.ad}</button>`;
+  }).join('')}</div></div>`).join('');
+}
+
+function renderResult() {
+  const r = assess(secim);
+  $('result').className = 'result ' + (r.secilen ? r.seviye : '');
+  $('rName').textContent = r.secilen ? r.ad : 'Seçim bekliyor';
+  $('rAdvice').textContent = r.secilen ? r.tavsiye : 'Soldaki işaretlerden gördüklerimi seçiyorum.';
+  const pos = Math.max(0, Math.min(1, (r.toplam + 3) / 13));
+  $('rMeter').style.left = `${(pos * 100).toFixed(1)}%`;
+  $('rWarn').innerHTML = r.uyarilar.map(u => `<li>${esc(u.ad)} <span>(${esc(u.grup)})</span></li>`).join('');
+  $('rNotes').textContent = r.notlar.join(' ');
+}
+
+$('groups').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  secim[b.dataset.g] = secim[b.dataset.g] === b.dataset.o ? undefined : b.dataset.o;
+  renderGroups(); renderResult();
+});
+$('bClearSig').onclick = () => { secim = {}; renderGroups(); renderResult(); };
+
+/* ---------- sevme sayacı ---------- */
+function currentSafe() { return safeTime(data.kayitlar, cat); }
+
+function renderCats() {
+  $('sCat').innerHTML = data.kediler.map(k => `<option${k === cat ? ' selected' : ''}>${esc(k)}</option>`).join('');
+}
+
+function renderTimer() {
+  const s = currentSafe();
+  $('tTime').textContent = formatSure(timer.sn);
+  const bar = $('tBar');
+  bar.className = '';
+  $('tTime').classList.remove('over');
+  if (s.oneri) {
+    const ratio = timer.sn / s.oneri;
+    bar.style.width = `${Math.min(100, ratio * 100)}%`;
+    if (ratio >= 1) { bar.classList.add('over'); $('tTime').classList.add('over'); }
+    else if (ratio >= 0.75) bar.classList.add('near');
+  } else bar.style.width = '0%';
+  $('tSafe').textContent = s.oneri && timer.on && timer.sn >= s.oneri ? `Süre doldu! ${cat} için şimdi bırakıyorum.` : s.neden;
+}
+
+function renderLog() {
+  const list = data.kayitlar.filter(k => k.kedi === cat).slice(-6).reverse();
+  $('log').innerHTML = list.length ? list.map(k => `<li><span>${esc(k.tarih)}</span><span>${formatSure(k.saniye)}</span>
+    <span class="${k.sonuc === 'rahat' ? 'ok' : 'no'}">${k.sonuc === 'rahat' ? 'Rahattı' : 'Gerildi'}</span></li>`).join('')
+    : `<li class="empty">${esc(cat)} için henüz kayıt yok.</li>`;
+}
+
+function tick() {
+  timer.sn = (performance.now() - timer.start) / 1000;
+  const s = currentSafe();
+  if (s.oneri && timer.sn >= s.oneri && !timer.uyarildi) {
+    timer.uyarildi = true;
+    if (navigator.vibrate) navigator.vibrate(200);
+  }
+  renderTimer();
+}
+
+$('bTimer').onclick = () => {
+  if (!timer.on) {
+    timer = { on: true, start: performance.now(), sn: 0, id: setInterval(tick, 200), uyarildi: false };
+    $('bTimer').textContent = '⏹ Sevmeyi bıraktım'; $('bTimer').classList.add('on');
+    $('ask').hidden = true;
+  } else {
+    clearInterval(timer.id); tick(); timer.on = false;
+    $('bTimer').textContent = '▶ Sevmeye başladım'; $('bTimer').classList.remove('on');
+    if (timer.sn >= 1) $('ask').hidden = false;
+  }
+  renderTimer();
+};
+
+function record(sonuc) {
+  data.kayitlar.push({ kedi: cat, saniye: Math.round(timer.sn), sonuc, tarih: new Date().toISOString().slice(0, 10) });
+  data = cleanState(data);
+  $('ask').hidden = true; timer.sn = 0;
+  save(); renderTimer(); renderLog(); toast('Kaydettim');
+}
+$('bRelaxed').onclick = () => record('rahat');
+$('bTense').onclick = () => record('gerildi');
+$('bSkip').onclick = () => { $('ask').hidden = true; timer.sn = 0; renderTimer(); };
+
+$('sCat').onchange = e => { cat = e.target.value; save(); renderTimer(); renderLog(); };
+$('bAddCat').onclick = () => {
+  const ad = $('iCat').value.trim(); if (!ad) return;
+  if (!data.kediler.includes(ad)) data.kediler.push(ad);
+  data = cleanState(data); cat = ad; $('iCat').value = '';
+  save(); renderCats(); renderTimer(); renderLog();
+};
+
+$('bSample').onclick = () => {
+  if (data.kayitlar.length && !confirm('Örnek, şu anki kayıtlarımın yerine geçsin mi?')) return;
+  data = cleanState(structuredClone(SAMPLE)); cat = 'Pamuk';
+  secim = { kulak: 'yan', kuyruk: 'cirpma', goz: 'buyuk' };
+  save(); renderAll(); toast('Örnek kondu (kayıtlar uydurma)');
+};
+$('bExport').onclick = () => {
+  const blob = new Blob([exportBackup(data)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'kedi-sinyali-yedek.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('iImport').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = importBackup(await f.text());
+    if (data.kayitlar.length && !confirm('Yedek, şu anki kayıtlarımın yerine geçsin mi?')) return;
+    data = d; cat = data.kediler[0]; save(); renderAll(); toast('Yedek yüklendi');
+  } catch (err) { toast(err.message); }
+  e.target.value = '';
+});
+
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function renderAll() { renderGroups(); renderResult(); renderCats(); renderTimer(); renderLog(); }
+if (!load()) { data = cleanState(structuredClone(SAMPLE)); cat = 'Pamuk'; secim = { kulak: 'yan', kuyruk: 'cirpma', goz: 'buyuk' }; }
+renderAll();
+</script>
 </body>
 </html>

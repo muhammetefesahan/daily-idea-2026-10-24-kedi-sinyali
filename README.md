@@ -10,7 +10,7 @@ Aklıma bu geldi: Bugün yıllardır uysal olan kedisinin birden saldırdığın
 
 ## Ben nasıl kullanıyorum?
 
-1. Ben bu klasörde `python3 -m http.server 8000` çalıştırıyorum. Sonra `http://localhost:8000` açıyorum.
+1. Ben `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor.
 2. Ben solda altı satıra bakıyorum: kulaklar, kuyruk, gözler, gövde, sırt ve baş, ses. Her satırda gördüğümü seçiyorum. Emin değilsem boş bırakıyorum. Seçiliye tekrar dokununca kalkıyor.
 3. Ben sağda sonucu görüyorum: **Rahat**, **Dikkat**, **Dur, dokunma** ya da **Uzaklaş**. Altında ne yapmam gerektiği ve beni uyaran işaretler yazıyor. Renkli çubuk da kedimin ne kadar gergin olduğunu gösteriyor.
 4. Ben kedimi sevmeye başlarken **Sevmeye başladım** diyorum. Bıraktığımda tekrar basıyorum. Sonra "Rahattı" ya da "Gerildi" seçiyorum.
@@ -22,6 +22,7 @@ Ben "Örnek koy" ile hemen deneyebiliyorum. **Örnekteki kediler ve kayıtlar uy
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 Ben her işarete bir puan verdim. Rahat işaretler eksi, gergin işaretler artı puan aldı. Örneğin yavaşça göz kırpmak **-2**, kulakların geriye yatması **+3**, tıslamak **+5**. Puanları topladım:
 
 - 0 ve altı: **Rahat**

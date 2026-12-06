@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kedi Sinyali</title>
+<meta name="description" content="Kedimin kulağına, kuyruğuna, gözüne bakıp işaretliyorum; ne zaman sevmeyi bırakmam gerektiğini ve güvenli sevme süresini görüyorum.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0709'/%3E%3Cpath d='M3 13V5l3 2h4l3-2v8z' fill='%23ffcf3a'/%3E%3Ccircle cx='6' cy='9.5' r='1' fill='%230d0709'/%3E%3Ccircle cx='10' cy='9.5' r='1' fill='%230d0709'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/*STIL*/</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>Kedi <span>Sinyali</span></h1>
+    <p class="lead">Kediler genelde birden saldırmaz, önce işaret verir. Ben kedimin kulağına, kuyruğuna ve gözüne bakıp işaretliyorum; ne zaman sevmeyi bırakmam gerektiğini görüyorum.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="cardHead">
+        <h2>Şu an kedim nasıl?</h2>
+        <button id="bClearSig" type="button">Temizle</button>
+      </div>
+      <p class="hint">Her satırda gördüğümü seçiyorum. Emin değilsem boş bırakıyorum. Seçiliye tekrar dokunursam kalkıyor.</p>
+      <div id="groups"></div>
+    </section>
+
+    <section class="card">
+      <div class="result" id="result">
+        <span class="lvlName" id="rName">–</span>
+        <p id="rAdvice"></p>
+        <div class="meter"><i id="rMeter"></i></div>
+        <ul id="rWarn" class="warn"></ul>
+        <p id="rNotes" class="hint"></p>
+      </div>
+
+      <h2 class="mt">Sevme sayacı</h2>
+      <div class="catRow">
+        <select id="sCat" aria-label="Kedi seç"></select>
+        <input id="iCat" type="text" placeholder="Yeni kedi adı" maxlength="20" aria-label="Yeni kedi adı">
+        <button id="bAddCat" type="button">+ Ekle</button>
+      </div>
+      <div class="timer">
+        <b id="tTime">0 sn</b>
+        <div class="tbar"><i id="tBar"></i></div>
+        <p id="tSafe" class="hint"></p>
+      </div>
+      <button id="bTimer" type="button" class="main">▶ Sevmeye başladım</button>
+      <div class="ask" id="ask" hidden>
+        <p>Bıraktığımda kedim nasıldı?</p>
+        <div class="row">
+          <button id="bRelaxed" type="button" class="ok">😺 Rahattı</button>
+          <button id="bTense" type="button" class="no">😾 Gerildi</button>
+          <button id="bSkip" type="button">Kaydetme</button>
+        </div>
+      </div>
+      <h3>Son kayıtlarım</h3>
+      <ul class="log" id="log"></ul>
+      <div class="backup">
+        <button id="bSample" type="button">Örnek koy</button>
+        <button id="bExport" type="button">Yedeğimi indir</button>
+        <label class="fileBtn">Yedeğimi yükle <input id="iImport" type="file" accept="application/json,.json"></label>
+      </div>
+      <p class="hint">Her şey sadece bu tarayıcıda duruyor. Hiçbir yere gönderilmiyor.</p>
+    </section>
+
+    <section class="card wide note">
+      <b>Önemli:</b> Bu bir veteriner aracı değil, benim gözlem defterim. Uysal bir kedi birden saldırgan olduysa ağrısı olabilir; önce veterinere götürmek gerekir. Kedimi asla cezalandırmam.
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script type="module">/*BETIK*/</script>
+</body>
+</html>
